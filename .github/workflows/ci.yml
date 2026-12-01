@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON manifests
+        run: |
+          for f in $(find . -name manifest.json -not -path "./.git/*"); do
+            python3 -m json.tool "$f" > /dev/null && echo "OK  $f"
+          done
+      - name: Validate XML views
+        run: |
+          for f in $(find . -name "*.view.xml"); do
+            python3 -c "import sys, xml.dom.minidom; xml.dom.minidom.parse(sys.argv[1])" "$f" && echo "OK  $f"
+          done
