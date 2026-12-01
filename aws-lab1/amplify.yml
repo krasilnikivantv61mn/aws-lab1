@@ -1,12 +1,1 @@
-version: 1
-frontend:
-  phases:
-    build:
-      commands:
-        - echo "Static SAPUI5 apps, no build step"
-  artifacts:
-    baseDirectory: /
-    files:
-      - '**/*'
-  cache:
-    paths: []
+{version: 1, applications: [{appRoot: aws-lab1, frontend: {phases: {build: {commands: ["echo static-sapui5"]}}, artifacts: {baseDirectory: /, files: ["**/*"]}, cache: {paths: []}}}]}
