@@ -1,0 +1,37 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "lab.suppliers",
+    "type": "application",
+    "title": "Suppliers App",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": {
+      "mainService": {
+        "uri": "/northwind/V2/Northwind/Northwind.svc/",
+        "type": "OData",
+        "settings": { "odataVersion": "2.0" }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "lab.suppliers.view.App",
+      "type": "XML",
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": { "sap.m": {} }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "settings": { "useBatch": false, "defaultCountMode": "Inline" }
+      }
+    }
+  }
+}

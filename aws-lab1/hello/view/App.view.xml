@@ -1,0 +1,15 @@
+<mvc:View
+  controllerName="lab.hello.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <App>
+    <Page title="{i18n>title}" showNavButton="true" navButtonPress=".onNavBack">
+      <VBox class="sapUiMediumMargin">
+        <Title text="{i18n>greeting}" level="H1" titleStyle="H1"/>
+        <Text text="{i18n>description}" class="sapUiSmallMarginTop"/>
+        <Button text="{i18n>button}" type="Emphasized" press=".onPress" class="sapUiSmallMarginTop"/>
+      </VBox>
+    </Page>
+  </App>
+</mvc:View>

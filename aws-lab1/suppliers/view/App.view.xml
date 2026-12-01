@@ -1,0 +1,37 @@
+<mvc:View
+  controllerName="lab.suppliers.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <App>
+    <Page title="Suppliers" showNavButton="true" navButtonPress=".onNavBack">
+      <Table id="suppliersTable" items="{/Suppliers}" growing="true" growingThreshold="15">
+        <headerToolbar>
+          <OverflowToolbar>
+            <Title text="Постачальники Northwind" level="H2"/>
+            <ToolbarSpacer/>
+            <SearchField width="16rem" placeholder="Пошук за компанією" search=".onSearch"/>
+          </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+          <Column><Text text="Компанія"/></Column>
+          <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Контакт"/></Column>
+          <Column><Text text="Місто"/></Column>
+          <Column><Text text="Країна"/></Column>
+          <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Телефон"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem>
+            <cells>
+              <ObjectIdentifier title="{CompanyName}" text="ID {SupplierID}"/>
+              <Text text="{ContactName}"/>
+              <Text text="{City}"/>
+              <Text text="{Country}"/>
+              <Text text="{Phone}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </Page>
+  </App>
+</mvc:View>
