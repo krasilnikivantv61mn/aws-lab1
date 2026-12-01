@@ -29,7 +29,9 @@ sap.ui.define([
     return new GenericTile({
       header: oApp.header,
       subheader: oApp.subheader,
-      url: oApp.url,
+      press: function () {
+        window.location.href = oApp.url;
+      },
       tileContent: new TileContent({
         content: new ImageContent({ src: oApp.icon })
       })
